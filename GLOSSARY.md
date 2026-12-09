@@ -34,6 +34,10 @@ _Avoid_: context loading, routing protocol
 The `.ai/ai-workspace/` folder, where agents write what they produce: local **Issues**, research, handoffs, rejected requests.
 _Avoid_: scratch, scratchpad
 
+**Project docs**:
+The `.docs/` folder: documentation written for the project's developers, as Markdown files named in UPPER_SNAKE_CASE. Never holds agent material such as rules, procedures, the glossary or ADRs.
+_Avoid_: developer docs folder, docs/
+
 ## Relationships
 
 - An **Issue tracker** holds many **Issues**

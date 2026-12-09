@@ -61,8 +61,8 @@ updated: {short commit sha this node was last checked against}
 ## Rules for writing one
 
 - **Under 500 tokens.** If it won't fit, it's carrying content that belongs in the files it points to.
-- **Children descriptions do the routing.** Write each one so an agent holding a request ("there's an issue in the retro logic") can tell whether to go down that branch. Name what the folder does, in the project's own words (use `.docs/GLOSSARY.md` terms where they exist), not what it's named.
+- **Children descriptions do the routing.** Write each one so an agent holding a request ("there's an issue in the retro logic") can tell whether to go down that branch. Name what the folder does, in the project's own words (use `.agents/GLOSSARY.md` terms where they exist), not what it's named.
 - **Leave out empty sections.** A leaf has no Children; a folder with no notable dependencies has no Depends on. Never write "None".
 - **Key files: three to seven.** The ones a newcomer would open first, not an inventory.
 - **Links are relative** and must resolve. Rules link into `.agents/rules/`; never restate a rule.
-- **The root node** follows the same template. Its Children table lists the top-level folders that qualify, and also points to `.docs/` (developer docs, glossary, ADRs) and `.ai/ai-workspace/` (agent output) with one line each.
+- **The root node** follows the same template. Its Children table lists the top-level folders that qualify, and also points to `.agents/` (rules, procedures, glossary, ADRs), `.docs/README.md` (the index of project documentation) and `.ai/ai-workspace/` (agent output) with one line each.
