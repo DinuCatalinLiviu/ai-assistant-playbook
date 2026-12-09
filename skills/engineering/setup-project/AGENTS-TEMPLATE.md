@@ -25,10 +25,14 @@ Coding standards live in `.agents/rules/`. Read the ones a context node links to
 
 ## Domain docs
 
-- **`.docs/GLOSSARY.md`** is the project's domain language. When your output names a domain concept (an issue title, a test name, a hypothesis), use its term, not a synonym it lists under *Avoid*. In a multi-context project, `.docs/GLOSSARY-MAP.md` points to one glossary per context.
-- **`.docs/adr/`** records hard-to-reverse decisions. Read the ones touching the area you work in. If your output contradicts one, say so explicitly rather than silently overriding it.
+- **`.agents/GLOSSARY.md`** is the project's domain language. When your output names a domain concept (an issue title, a test name, a hypothesis), use its term, not a synonym it lists under *Avoid*. In a multi-context project, `.agents/GLOSSARY-MAP.md` points to one glossary per context.
+- **`.agents/adr/`** records hard-to-reverse decisions. Read the ones touching the area you work in. If your output contradicts one, say so explicitly rather than silently overriding it.
 
 If these don't exist yet, proceed silently; `domain-modeling` creates them when a term or decision is first resolved.
+
+## Project documentation
+
+`.docs/` holds documentation for developers: Markdown files named in UPPER_SNAKE_CASE (`RELEASE_PROCESS.md`, `TESTING_GUIDE.md`). `.docs/README.md` indexes them, one line each; read it to find a doc. Never put agent material (rules, procedures, glossary, ADRs, agent output) in `.docs/`. The user writes new docs with `/to-docs`.
 
 ## Agent workspace
 

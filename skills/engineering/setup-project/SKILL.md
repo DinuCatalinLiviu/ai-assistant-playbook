@@ -17,9 +17,10 @@ CONTEXT.md                    root of the context tree
   rules/                      coding standards the code must follow
   procedures/                 how to do things here: issue-tracker.md, triage-labels.md
   skills/                     project-local skills
+  GLOSSARY.md, adr/           domain language and decisions (created lazily)
 .claude/skills                symlink to ../.agents/skills
 .ai/ai-workspace/             what agents produce: issues/, out-of-scope/, research/, handoffs/
-.docs/                        developer docs: GLOSSARY.md, adr/
+.docs/                        project documentation for developers (UPPER_SNAKE_CASE.md), indexed in README.md
 ```
 
 This is a prompt-driven skill, not a deterministic script. Explore, show the plan, get a yes, then write.
@@ -49,7 +50,7 @@ Present, in this order:
 2. **What it found**, each with what happens to it:
    - A non-empty `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`: its content moves into `.agents/AGENTS.md` under a `## Carried over` heading, then the file becomes a one-line shim.
    - Other frameworks' files (`.cursor/rules`, `.github/copilot-instructions.md`, an existing `.agents/skills/`, and so on): left untouched, listed as **not migrated**.
-   - Existing `GLOSSARY.md` or `docs/adr/`: offered to `git mv` into `.docs/` (ask separately in step 4).
+   - Existing `GLOSSARY.md` or `docs/adr/`: offered to `git mv` into `.agents/` (ask separately in step 4).
 3. **Nothing is overwritten and nothing is deleted.**
 
 Then ask: **Continue? (Y/N)**. On anything but a clear yes, stop without writing.
@@ -67,7 +68,7 @@ A GitHub or GitLab tracker needs a reachable repo. When no `git remote` points a
 
 **Triage labels.** Skip if `triage` isn't installed. Otherwise ask exactly one question: *Keep the default triage labels? (recommended: yes)*. The defaults are the five canonical roles, each label equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Only on **no**, collect the overrides.
 
-**Existing domain docs.** Only if step 2 found a `GLOSSARY.md` or `docs/adr/` outside `.docs/`: offer to `git mv` them into `.docs/`.
+**Existing domain docs.** Only if step 2 found a `GLOSSARY.md` or `docs/adr/` outside `.agents/`: offer to `git mv` them to `.agents/GLOSSARY.md` and `.agents/adr/`.
 
 ## 5. Write
 
@@ -75,7 +76,7 @@ A GitHub or GitLab tracker needs a reachable repo. When no `git remote` points a
 2. **Shims.** `CLAUDE.md` holds exactly `@.agents/AGENTS.md`. `GEMINI.md` holds `@.agents/AGENTS.md`. Write a root `AGENTS.md` shim reading `Read .agents/AGENTS.md first.` only if the user uses an agent that reads a root `AGENTS.md` (Codex, Cursor and others); ask if unsure.
 3. **`.agents/procedures/issue-tracker.md`** from the matching seed: [issue-tracker-github.md](./issue-tracker-github.md), [issue-tracker-gitlab.md](./issue-tracker-gitlab.md) or [issue-tracker-local.md](./issue-tracker-local.md). For "other", write it from the user's description. The GitHub and GitLab seeds carry a "PRs as a request surface" flag, defaulted **off**; leave it off.
 4. **`.agents/procedures/triage-labels.md`** from [triage-labels.md](./triage-labels.md), only when the label question ran. On GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
-5. **Empty folders** that later skills write into: `.agents/rules/`, `.agents/skills/`, `.ai/ai-workspace/`, `.docs/`. Put a `.gitkeep` in each so git keeps them. Don't create the `ai-workspace` subfolders or `.docs/adr/`; the skills that use them create them on first write.
+5. **Empty folders** that later skills write into: `.agents/rules/`, `.agents/skills/`, `.ai/ai-workspace/`. Put a `.gitkeep` in each so git keeps them. Create `.docs/README.md` holding only the heading `# Project documentation`: it is the index `/to-docs` keeps current. Don't create the `ai-workspace` subfolders, `.agents/GLOSSARY.md` or `.agents/adr/`; the skills that use them create them on first write.
 6. **`.claude/skills`** as a symlink to `../.agents/skills`, unless `.claude/skills` already exists (then leave it and say so).
 
 ## 6. Build the context tree

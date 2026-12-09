@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Docs"
+  short_description: "Write project docs into .docs/"
+policy:
+  allow_implicit_invocation: false

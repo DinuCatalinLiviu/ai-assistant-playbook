@@ -19,7 +19,7 @@ When working on this repo locally, `scripts/link-skills.sh` symlinks every skill
 
 Run `/setup-project` once on a fresh project. It shows its plan and asks Y/N, then:
 
-- lays down `.agents/` (the `AGENTS.md` entry file, `rules/`, `procedures/`, `skills/`), `.ai/ai-workspace/` for agent output, and `.docs/` for developer docs, the glossary and ADRs;
+- lays down `.agents/` (the `AGENTS.md` entry file, `rules/`, `procedures/`, `skills/`, and later the glossary and ADRs), `.ai/ai-workspace/` for agent output, and `.docs/` for project documentation (Markdown, UPPER_SNAKE_CASE names);
 - turns `CLAUDE.md` and `GEMINI.md` into one-line includes of `.agents/AGENTS.md`;
 - asks which issue tracker you use, and your triage labels;
 - builds a `CONTEXT.md` tree: one small note per qualifying folder, rooted at `/CONTEXT.md`, that the agent walks to find the files a request needs.
@@ -37,12 +37,13 @@ Skills I use daily for code work.
 **User-invoked**
 
 - **[how-to](./skills/engineering/how-to/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `.docs/GLOSSARY.md` and ADRs inline.
+- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `.agents/GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-project](./skills/engineering/setup-project/SKILL.md)**: Set up a fresh project for agents: the `.agents/`, `.ai/` and `.docs/` layout, issue tracker and triage labels, and the first `CONTEXT.md` tree. Run once per project.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
+- **[to-docs](./skills/engineering/to-docs/SKILL.md)**: Turn the conversation, or a topic you name, into developer documentation in `.docs/`, updating an existing doc before creating one and checking every fact against the code.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.

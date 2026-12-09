@@ -32,18 +32,18 @@ _Avoid_: Client, buyer, account
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** One `.docs/GLOSSARY.md`.
+**Single context (most repos):** One `.agents/GLOSSARY.md`.
 
-**Multiple contexts:** A `.docs/GLOSSARY-MAP.md` lists the contexts, where they live, and how they relate to each other:
+**Multiple contexts:** A `.agents/GLOSSARY-MAP.md` lists the contexts, where they live, and how they relate to each other:
 
 ```md
 # Glossary Map
 
 ## Contexts
 
-- [Ordering](./ordering/GLOSSARY.md): receives and tracks customer orders
-- [Billing](./billing/GLOSSARY.md): generates invoices and processes payments
-- [Fulfillment](./fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+- [Ordering](./contexts/ordering/GLOSSARY.md): receives and tracks customer orders
+- [Billing](./contexts/billing/GLOSSARY.md): generates invoices and processes payments
+- [Fulfillment](./contexts/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
 
 ## Relationships
 
@@ -54,8 +54,8 @@ _Avoid_: Client, buyer, account
 
 The skill infers which structure applies:
 
-- If `.docs/GLOSSARY-MAP.md` exists, read it to find contexts
-- If only `.docs/GLOSSARY.md` exists, single context
-- If neither exists, create `.docs/GLOSSARY.md` lazily when the first term is resolved
+- If `.agents/GLOSSARY-MAP.md` exists, read it to find contexts
+- If only `.agents/GLOSSARY.md` exists, single context
+- If neither exists, create `.agents/GLOSSARY.md` lazily when the first term is resolved
 
 When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
