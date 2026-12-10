@@ -58,3 +58,6 @@ State which principle each finding violates and the trade-off of the fix. Move f
 
 ## Output expectations
 When you propose or create a structure, show the tree and one line per component: its purpose and reason to change, plus the dependency direction between components.
+
+## Refresh the context tree
+If you created, moved, split, merged or deleted folders, and the project has a `/CONTEXT.md`, call the Skill tool with "update-project-context" once the moves are done and the build passes. It rewrites only the nodes your changes made stale. Skip this when you only placed files into existing folders, or when there is no `/CONTEXT.md` (building a tree from scratch is `/setup-project`'s call, not this skill's).
