@@ -59,7 +59,7 @@ Not feature work, just upkeep.
 
 - **`/update-project-context`** keeps the **context tree** (one `CONTEXT.md` per qualifying folder, walked from `/CONTEXT.md`) true to the code. Run it after changes that add, move, or reshape folders, or whenever the walk failed to find something. It rewrites only the nodes whose folders changed, and won't finish until every node is small and reachable within three reads. Model-invoked, so the agent also reaches for it when a node is stale.
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
-- **`/organize-project-folders`** decides where files go: folders are components, grouped by what changes, releases and gets reused together (REP, CCP, CRP), with no cycles between them (ADP). Model-invoked, so the agent reaches for it whenever it creates, adds to or reorganizes folders, modules or packages.
+- **`/organize-project-folders`** decides where files go: folders are components, grouped by what changes, releases and gets reused together (REP, CCP, CRP), with no cycles between them (ADP). Model-invoked, so the agent reaches for it whenever it creates, adds to or reorganizes folders, modules or packages. When it changes the folder layout of a project that has a context tree, it finishes by calling `/update-project-context`.
 
 ## Vocabulary underneath
 
