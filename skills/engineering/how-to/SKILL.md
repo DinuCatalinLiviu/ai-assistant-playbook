@@ -97,4 +97,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-project`**: run once on a fresh project, before any engineering flow. It lays down the `.agents/` (entry file, rules, procedures, skills, glossary, ADRs), `.ai/ai-workspace/` and `.docs/` (project documentation) layout, configures the issue tracker and triage labels, and calls `/update-project-context` to build the first context tree. On a project it already set up, it points you to `/update-project-context` and stops.
+**`/setup-project`**: run on a fresh project, before any engineering flow. It lays down the `.agents/` (entry file, rules, procedures, skills, glossary, ADRs), `.ai/ai-workspace/` and `.docs/` (project documentation) layout, configures the issue tracker and triage labels, and calls `/update-project-context` to build the first context tree. Run it again after updating the skills: on a project it already set up, it re-renders `.agents/AGENTS.md` from the current template (keeping the project's own content), fixes the shims, adds what the layout is missing, and refreshes the context tree, never overwriting `.agents/`, `.ai/` or `.docs/` content.

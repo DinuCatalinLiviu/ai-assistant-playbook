@@ -11,13 +11,13 @@ npx skills@latest add DinuCatalinLiviu/ai-assistant-playbook            # choose
 npx skills@latest add DinuCatalinLiviu/ai-assistant-playbook -a claude-code
 ```
 
-To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+Skills install into the current project by default (tracked in `skills-lock.json`), or for your user with `-g`.
 
 When working on this repo locally, `scripts/link-skills.sh` symlinks every skill into `~/.claude/skills` and `~/.agents/skills` instead, so edits apply immediately.
 
 ## Setup
 
-Run `/setup-project` once on a fresh project. It shows its plan and asks Y/N, then:
+Run `/setup-project` on a fresh project. It shows its plan and asks Y/N, then:
 
 - lays down `.agents/` (the `AGENTS.md` entry file, `rules/`, `procedures/`, `skills/`, and later the glossary and ADRs), `.ai/ai-workspace/` for agent output, and `.docs/` for project documentation (Markdown, UPPER_SNAKE_CASE names);
 - turns `CLAUDE.md` and `GEMINI.md` into one-line includes of `.agents/AGENTS.md`;
@@ -25,6 +25,20 @@ Run `/setup-project` once on a fresh project. It shows its plan and asks Y/N, th
 - builds a `CONTEXT.md` tree: one small note per qualifying folder, rooted at `/CONTEXT.md`, that the agent walks to find the files a request needs.
 
 Run `/update-project-context` after changes to keep that tree current.
+
+## Update
+
+Updating a project takes two steps:
+
+1. **Update the skills**:
+
+   ```bash
+   npx skills@latest update --discover --prune    # -p for project skills, -g for global
+   ```
+
+   `--discover` installs skills added here since your last install; `--prune` removes ones deleted here. Teammates run `npx skills@latest install` to match the committed `skills-lock.json`.
+
+2. **Update the project layout**: run `/setup-project` again. On a project it already set up, it re-renders `.agents/AGENTS.md` from the current template (keeping your own lines and sections), rewrites the `CLAUDE.md` / `GEMINI.md` shims, adds whatever the current layout has that the project lacks, and refreshes the `CONTEXT.md` tree. It shows the full diff and asks Y/N first. Content in `.agents/`, `.ai/` and `.docs/` is never overwritten.
 
 ## Reference
 
@@ -40,7 +54,7 @@ Skills I use daily for code work.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `.agents/GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-project](./skills/engineering/setup-project/SKILL.md)**: Set up a fresh project for agents: the `.agents/`, `.ai/` and `.docs/` layout, issue tracker and triage labels, and the first `CONTEXT.md` tree. Run once per project.
+- **[setup-project](./skills/engineering/setup-project/SKILL.md)**: Set up a fresh project for agents: the `.agents/`, `.ai/` and `.docs/` layout, issue tracker and triage labels, and the first `CONTEXT.md` tree. Re-run after updating the skills to bring an existing project to the current layout.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
 - **[to-docs](./skills/engineering/to-docs/SKILL.md)**: Turn the conversation, or a topic you name, into developer documentation in `.docs/`, updating an existing doc before creating one and checking every fact against the code.

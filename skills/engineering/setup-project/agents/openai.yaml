@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup Project"
-  short_description: "Set up a fresh project for agents"
+  short_description: "Set up or update a project for agents"
 policy:
   allow_implicit_invocation: false
