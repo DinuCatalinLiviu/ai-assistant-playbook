@@ -1,4 +1,4 @@
-# Skills
+# AI Assistant Playbook
 
 My personal set of coding-agent skills, forked from [mattpocock/skills](https://github.com/mattpocock/skills) and trimmed to taste.
 
