@@ -1,12 +1,12 @@
 ---
 name: setup-project
-description: "Set up a fresh project for coding agents: the .agents/, .ai/ and .docs/ layout, the issue tracker and triage labels, and an initial CONTEXT.md tree the agent walks to find context. Run once per project."
+description: "Set up a project for coding agents: the .agents/, .ai/ and .docs/ layout, the issue tracker and triage labels, and an initial CONTEXT.md tree the agent walks to find context. Re-run after updating the skills to bring an existing project to the current layout."
 disable-model-invocation: true
 ---
 
 # Setup Project
 
-Lay down the agent infrastructure a project needs, once:
+Lay down the agent infrastructure a project needs:
 
 ```
 CLAUDE.md, GEMINI.md          one-line shims: @.agents/AGENTS.md
@@ -27,7 +27,7 @@ This is a prompt-driven skill, not a deterministic script. Explore, show the pla
 
 ## 1. Check whether this project is ours already
 
-If `.agents/AGENTS.md` contains the line `<!-- setup-project -->`, the project is already set up. Tell the user so, point them to `/update-project-context` for refreshing the context tree, and **stop**. Running this skill twice never changes anything.
+If `.agents/AGENTS.md` contains the line `<!-- setup-project -->`, the project is already set up: skip steps 2 to 7 and follow [Re-run](#re-run) instead.
 
 ## 2. Explore
 
@@ -89,4 +89,17 @@ Show the user the root `CONTEXT.md` and a count of the nodes written. Tell them:
 
 - `/update-project-context` refreshes the tree after code changes.
 - `.agents/procedures/*.md` and `.agents/rules/` are theirs to edit directly.
-- Running this skill again won't change anything.
+- After updating the skills, running this skill again brings the project to the new layout.
+
+## Re-run
+
+Bring a project this skill already set up to the current layout. `.agents/`, `.ai/` and `.docs/` hold the project's history: keep their content, and only add what the current layout has and they lack. Setup's own scaffolding (the shims, the symlink and the entry file) is rewritten to the current state.
+
+1. **Re-render `.agents/AGENTS.md`.** Build a fresh copy from [AGENTS-TEMPLATE.md](./AGENTS-TEMPLATE.md), then carry over the project's own content from the existing file: the identity line, anything under `## Carried over`, every section the template lacks (in its old position), and every line the project added inside a template section. Template wording replaces old wording of template sections. Done when each line of the old file is either in the new one or is template text the new template replaced.
+2. **Collect the other changes**, comparing the project with the tree at the top of this file:
+   - **Shims**: `CLAUDE.md` and `GEMINI.md` that aren't exactly `@.agents/AGENTS.md`, and a root `AGENTS.md` (when present) that isn't `Read .agents/AGENTS.md first.` Content added to them since setup moves into `.agents/AGENTS.md` under `## Carried over`.
+   - **Missing pieces**: any folder from step 5 that doesn't exist, `.docs/README.md` (then listing each Markdown file already in `.docs/`, one line each), and `.claude/skills` (leave it if it exists as anything else, and say so).
+   - **Missing procedures**: when `.agents/procedures/issue-tracker.md` or `triage-labels.md` is absent, ask that question from step 4.
+3. **Show the plan and ask Y/N**: the full diff of `.agents/AGENTS.md`, then each shim rewrite and each addition. If nothing differs, say the project is current and skip to step 5. On anything but a clear yes, stop without writing.
+4. **Write** the changes.
+5. **Refresh the context tree**: call the Skill tool with "update-project-context". Then report what changed.
