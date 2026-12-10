@@ -1,0 +1,3 @@
+interface:
+  display_name: "Organize Project Folders"
+  short_description: "Group code by component cohesion"
