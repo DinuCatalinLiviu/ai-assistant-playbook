@@ -3,7 +3,7 @@ Skills are organized into two bucket folders under `skills/`:
 - `engineering/`: daily code work
 - `productivity/`: daily non-code workflow tools
 
-Skills install with `npx skills@latest add DinuCatalinLiviu/skills`, which picks up every `SKILL.md` in the repo. There is no plugin manifest and no release process: pushing to `main` is the release.
+Skills install with `npx skills@latest add DinuCatalinLiviu/ai-assistant-playbook`, which picks up every `SKILL.md` in the repo. There is no plugin manifest and no release process: pushing to `main` is the release.
 
 Every skill is listed in the top-level `README.md` and in its bucket's `README.md`, with a one-line description and the skill name linked to its `SKILL.md`. Both group entries into **User-invoked** and **Model-invoked**.
 

@@ -4,7 +4,7 @@
   "description": "Personal coding-agent skills, forked from mattpocock/skills",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DinuCatalinLiviu/skills"
+    "url": "https://github.com/DinuCatalinLiviu/ai-assistant-playbook"
   },
   "license": "MIT",
   "scripts": {

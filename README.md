@@ -7,8 +7,8 @@ My personal set of coding-agent skills, forked from [mattpocock/skills](https://
 With [skills.sh](https://skills.sh):
 
 ```bash
-npx skills@latest add DinuCatalinLiviu/skills            # choose agent and skills interactively
-npx skills@latest add DinuCatalinLiviu/skills -a claude-code
+npx skills@latest add DinuCatalinLiviu/ai-assistant-playbook            # choose agent and skills interactively
+npx skills@latest add DinuCatalinLiviu/ai-assistant-playbook -a claude-code
 ```
 
 To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
